@@ -10,6 +10,7 @@ function mpliveMainfestPlugin(isOpen) {
 	if (process.env.UNI_PLATFORM !== 'mp-weixin') return;
 
 	const manifestData = JSON.parse(Manifest)
+	const originalPlugins = JSON.stringify(manifestData['mp-weixin'].plugins)
 
 	if (isOpen === '0') {
 		delete manifestData['mp-weixin'].plugins['live-player-plugin'];
@@ -21,6 +22,9 @@ function mpliveMainfestPlugin(isOpen) {
 			"provider": "wx2b03c6e691cd7370"
 		}
 	}
+
+	// Avoid reformatting manifest.json when the requested plugin state is already applied.
+	if (JSON.stringify(manifestData['mp-weixin'].plugins) === originalPlugins) return;
 
 	Manifest = JSON.stringify(manifestData, null, 2)
 
